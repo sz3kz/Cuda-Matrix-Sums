@@ -50,6 +50,7 @@ target_include_directories(cuda-matrix-multiply PRIVATE
 target_sources(cuda-matrix-multiply PRIVATE
     src/main.cu
     src/interractive/calculateWidth.cpp
+    src/timer/elapsed.cpp
     src/vector/initialize.cpp
     src/vector/print.cpp
     src/vector/multiply.cu

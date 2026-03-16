@@ -1,6 +1,7 @@
 #include "../include/main.h"
 #include "../include/vector.h"
 #include "../include/interractive.h"
+#include "../include/timer.h"
 
 int main(){
   srand( static_cast<unsigned int> (time(NULL)) );
@@ -41,6 +42,7 @@ int main(){
   //   needed to store the vector dimension correctly (in threads)
   dim3 grid(vector::calculateBlockAmount(VECTOR_DIMENSION, block.x), vector::calculateBlockAmount(VECTOR_DIMENSION, block.y));
 
+  Timer t;
   // One might think that this would create a grid of blocks, of which are
   // comprised of threads, making this a 3d construct, unapplicable for 2d matrixes.
   // This is wrong.
@@ -50,6 +52,8 @@ int main(){
   // WRONG: 	block -> 1 matrix cell (but doable ofc)
   // CORRECT:	block -> THREADS_PER_BLOCK matrix cells, thread -> 1 matrix cell
   vector::multiply<<<grid, block>>>(device_vector_A, device_vector_B, device_vector_C, VECTOR_DIMENSION);
+
+  double seconds_elapsed = t.elapsed();
 
   cudaMemcpy(host_vector_C, device_vector_C, sizeof(int) * VECTOR_DIMENSION*VECTOR_DIMENSION, cudaMemcpyDeviceToHost);
 
@@ -64,6 +68,7 @@ int main(){
   cudaFree(device_vector_B);
   cudaFree(device_vector_C);
 
+  printf("Seconds elapsed: %lf .\n", seconds_elapsed);
   return 0;
 }
 

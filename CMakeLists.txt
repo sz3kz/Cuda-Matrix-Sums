@@ -9,13 +9,13 @@ project(Cuda-Matrix-Multiply
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(cuda-matrix-multiply)
+add_executable(compute)
 
 # disable compiler extensions
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # set compiler options
-target_compile_options(cuda-matrix-multiply PRIVATE
+target_compile_options(compute PRIVATE
     # 1. Flags for pure .cpp files (direct to Clang)
     $<$<COMPILE_LANGUAGE:CXX>:
         -Wall
@@ -42,12 +42,12 @@ set(CMAKE_CXX_CLANG_TIDY clang-tidy;
     -warnings-as-errors=*;)
 
 # point compiler to the .h header files
-target_include_directories(cuda-matrix-multiply PRIVATE
+target_include_directories(compute PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
 
-target_sources(cuda-matrix-multiply PRIVATE
+target_sources(compute PRIVATE
     src/main.cu
     src/interractive/calculateWidth.cpp
     src/timer/elapsed.cpp

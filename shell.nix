@@ -1,7 +1,7 @@
 { pkgs ? import <nixpkgs> { config.allowUnfree = true; } }:
 
 pkgs.mkShell {
-  name = "cuda-env";
+  name = "My-Cuda-Environment";
 
   buildInputs = with pkgs; [
     # C++ Compiler & Build Tools
@@ -15,6 +15,7 @@ pkgs.mkShell {
     cudaPackages.cuda_cudart
     cudaPackages.libcublas
     cudaPackages.cuda_cccl # C++ Core Compute Libraries
+    cudaPackages.nsight_compute
   ];
 
   shellHook = ''
@@ -25,8 +26,5 @@ pkgs.mkShell {
       pkgs.cudaPackages.cuda_cudart
       pkgs.linuxPackages.nvidia_x11
     ]}:$LD_LIBRARY_PATH
-
-    echo "CUDA Dev Environment Loaded"
-    nvcc --version
   '';
 }

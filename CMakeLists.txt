@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.15...4.1)
 
-project(Cuda-Matrix-Multiply
+project(Cuda-Cpp-Environment
   VERSION 1.0
   LANGUAGES CXX CUDA
 )

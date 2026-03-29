@@ -13,6 +13,7 @@ namespace vector{
   void printWolfram(const char * prompt, int * vector, unsigned int dimension);
   #ifdef __CUDACC__
   __global__ void sumRows(int * matrix, int * row_sum, unsigned int dimension);
+  __global__ void sumColumns(int * matrix, int * row_sum, unsigned int dimension);
   #endif
 }
 

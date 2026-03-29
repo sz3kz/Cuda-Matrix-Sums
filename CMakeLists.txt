@@ -57,4 +57,5 @@ target_sources(compute PRIVATE
     src/vector/printWolfram.cpp
     src/vector/calculateBlockAmount.cpp
     src/vector/sumRows.cu
+    src/vector/sumColumns.cu
 )

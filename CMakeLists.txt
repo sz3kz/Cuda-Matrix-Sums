@@ -52,7 +52,7 @@ target_sources(compute PRIVATE
     src/interractive/calculateWidth.cpp
     src/timer/elapsed.cpp
     src/vector/initialize.cpp
-    src/vector/print.cpp
+    src/vector/printMatrix.cpp
     src/vector/printVector.cpp
     src/vector/printWolfram.cpp
     src/vector/calculateBlockAmount.cpp

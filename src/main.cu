@@ -12,8 +12,8 @@ int main(){
   host_row_sum = new int[VECTOR_DIMENSION]();
 
   puts("\t\tHUMAN SYNTAX");
-  vector::print("Vector A", host_matrix, VECTOR_DIMENSION, interractive::calculateWidth(RAND_UPPER_LIMIT));
-  vector::printVector("Row Sums", host_row_sum, VECTOR_DIMENSION, interractive::calculateWidth(RAND_UPPER_LIMIT));
+  vector::printMatrix("Vector A", host_matrix, VECTOR_DIMENSION, interractive::calculateWidth(RAND_UPPER_LIMIT));
+  vector::printVector("Row sums", host_row_sum, VECTOR_DIMENSION, interractive::calculateWidth(RAND_UPPER_LIMIT));
 
   int * device_matrix;
 

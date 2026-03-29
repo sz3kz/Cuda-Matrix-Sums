@@ -16,13 +16,19 @@ int main(){
   vector::printVector("Row sums", host_row_sum, VECTOR_DIMENSION, interractive::calculateWidth(RAND_UPPER_LIMIT));
 
   int * device_matrix;
+  int * device_row_sum;
 
   cudaMalloc(&device_matrix, sizeof(int) * VECTOR_DIMENSION*VECTOR_DIMENSION);
+  cudaMalloc(&device_row_sum, sizeof(int) * VECTOR_DIMENSION);
 
   cudaMemcpy(device_matrix, host_matrix, sizeof(int) * VECTOR_DIMENSION*VECTOR_DIMENSION, cudaMemcpyHostToDevice);
+  cudaMemcpy(device_row_sum, host_row_sum, sizeof(int) * VECTOR_DIMENSION, cudaMemcpyHostToDevice);
 
+  vector::sumRows<<<vector::calculateBlockAmount(VECTOR_DIMENSION, THREADS_PER_BLOCK),THREADS_PER_BLOCK>>>(device_matrix, device_row_sum, VECTOR_DIMENSION);
+
+  cudaMemcpy(host_row_sum, device_row_sum, sizeof(int) * VECTOR_DIMENSION, cudaMemcpyDeviceToHost);
   puts("\t\tRESULT");
-  vector::printVector("Row sums:", host_row_sum, VECTOR_DIMENSION, interractive::calculateWidth(RAND_UPPER_LIMIT));
+  vector::printVector("Row sums", host_row_sum, VECTOR_DIMENSION, interractive::calculateWidth(RAND_UPPER_LIMIT));
 
   delete[] host_matrix;
 

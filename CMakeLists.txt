@@ -53,7 +53,6 @@ target_sources(compute PRIVATE
     src/timer/elapsed.cpp
     src/vector/initialize.cpp
     src/vector/print.cpp
-    src/vector/multiply.cu
     src/vector/printWolfram.cpp
     src/vector/calculateBlockAmount.cpp
 )

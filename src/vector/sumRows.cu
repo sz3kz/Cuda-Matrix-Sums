@@ -1,6 +1,6 @@
 #include "../../include/vector.h"
 
-__global__ void vector::sumRows(int * matrix, int * row_sum, unsigned int dimension){
+__global__ void vector::sumRows(const int * matrix, int * row_sum, unsigned int dimension){
   unsigned int global_thread_index = threadIdx.x + blockIdx.x * blockDim.x;
 
   if (global_thread_index >= dimension)

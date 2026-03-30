@@ -1,6 +1,6 @@
 #include "../../include/vector.h"
 
-void vector::printWolfram(const char * prompt, int * vector, unsigned int dimension){
+void vector::printWolfram(const char * prompt, const int * vector, unsigned int dimension){
   printf("%s:", prompt);
 
   printf("{{%d",vector[0 + 0 * dimension]);

@@ -249,7 +249,7 @@ Is (in memory) actually a vector:
 
 `1 2 3 4 5 6 7 8 9`
 
-Also, when the device (GPU) loads data from global memory, it does so by loading whole segments(which are also vectors). Just like a CPU can't directly fetch a bit (must fetch a byte), a GPU can't directly fetch a byte (must fetch a segment of bytes). In order not to waste data throughput, we must try to request data that is very close together (coalescing), so that multiple instances of data of interest to different threads can be transported on segments together.
+Also, when the device (GPU) loads data from global memory, it does so by loading whole segments(which are also vectors). Just like a CPU can't directly fetch a bit, a GPU can't directly fetch a byte (must fetch a segment of bytes). In order not to waste data throughput, we must try to request data that is very close together (coalescing), so that multiple instances of data of interest to different threads can be transported on segments together.
 
 Therefore, in `sumColumns`, the algorithm makes it so that all threads request data from a single row (e.g. `1 2 3`). Since the data is very close together, the device can query it in fewer segments, allowing for increased performance.
 
